@@ -49,7 +49,8 @@ li::after{float:right;color:var(--mute);font-size:.85rem}
 button:disabled,.off{opacity:.35;cursor:not-allowed}
 .nav{display:flex;justify-content:space-between;margin-top:12px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.note{margin:10px 0;min-height:1.5em;font-size:.9rem}.ok{color:var(--ok)}.bad{color:var(--err)}
+.note{margin:10px 0;min-height:1.5em;font-size:.9rem}
+.note small.req{display:block;font-size:.78em;color:var(--mute);margin-top:3px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--err)}
 .card{box-shadow:0 18px 50px #4a3f2814}
 button,.btn,.pill,li,input,select{transition:transform .25s,box-shadow .25s,background-color .35s}
 button:not(:disabled):hover,.btn:hover,.pill:hover,#watch li:hover{transform:translateY(-3px);box-shadow:0 8px 20px #4a3f2822}
@@ -240,6 +241,7 @@ const D={
 'Post link accepted':['Enlace aceptado','Lien accepté','लिंक स्वीकार हुआ','链接已识别'],
 'Profile opened':['Perfil abierto','Profil ouvert','प्रोफ़ाइल खुली','主页已打开'],
 'Unlocked. Tap the button below.':['Desbloqueado. Toca el botón.','Débloqué. Touchez le bouton.','खुल गया। नीचे बटन दबाएँ।','已解锁，点下方按钮。'],
+'Needs a Google education offer':['Necesita una oferta educativa de Google','Nécessite une offre éducation de Google','Google शिक्षा ऑफ़र की आवश्यकता है','需要配合Google教育优惠'],
 'of 2 steps done':['de 2 pasos','étapes sur 2','/ 2 चरण पूरे','步已完成'],
 'Paste a link to an X post, like x.com/username/status/123':['Pega un enlace a una publicación en X.','Collez un lien vers un post X.','X पोस्ट का लिंक पेस्ट करें।','请粘贴 X 帖子链接，如 x.com/username/status/123'],
 'Paste an X post link first, like x.com/username/status/123':['Pega primero un enlace a una publicación en X.','Collez d’abord un lien vers un post X.','पहले X पोस्ट का लिंक पेस्ट करें।','请先粘贴 X 帖子链接，如 x.com/username/status/123'],
@@ -269,7 +271,8 @@ function update(){
   if(open)go.href='https://one.google.com/ai-student?g1_landing_page=75';else go.removeAttribute('href');
   $('l1').classList.toggle('done',a);$('l2').classList.toggle('done',b);$('l3').classList.toggle('done',open);
   gate();$('count').textContent=T((a+b)+' of 2 steps done');
-  say($('n3'),open?'Unlocked. Tap the button below.':(a+b)+' of 2 steps done',open?'ok':'');
+  if(open){const n=$('n3');n.innerHTML=T('Unlocked. Tap the button below.')+'<small class="req">'+T('Needs a Google education offer')+'</small>';n.className='note ok'}
+  else say($('n3'),(a+b)+' of 2 steps done','');
 }
 function check(){
   const v=$('url').value.trim();
