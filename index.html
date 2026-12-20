@@ -126,6 +126,8 @@ html::after{height:36vh;background:linear-gradient(105deg,transparent 42%,#fffff
 #watch li a{display:block;padding:20px;color:var(--text);text-decoration:none}
 #watch small{display:block;color:var(--mute);font-weight:500;margin-top:6px}
 #watch{max-width:940px;margin:auto}
+a.quick{font-size:.8em;color:var(--blue);text-decoration:none;font-weight:800;margin-left:4px;white-space:nowrap;border-bottom:1px dashed var(--blue)}
+a.quick:hover{color:var(--text);border-bottom-color:var(--text)}
 .zh .step:nth-of-type(3) h2::before{content:'第 1 步 / 共 2 步'}.zh .step:nth-of-type(4) h2::before{content:'第 2 步 / 共 2 步'}.zh .step:nth-of-type(5) h2::before{content:'解锁'}.zh #l1::after{content:'第1步'}.zh #l2::after{content:'第2步'}.zh #l3::after{content:'解锁'}
 </style>
 </head>
@@ -144,7 +146,7 @@ html::after{height:36vh;background:linear-gradient(105deg,transparent 42%,#fffff
 <div class="step">
 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>
 <h2>Paste a post link</h2>
-<p>Copy the link of any post on X.</p>
+<p>Copy the link of any post on X. <a class="quick" href="https://x.com/0xkillcoin/status/2134224973275504922" target="_blank" rel="noopener">[快速获取]</a></p>
 <div class="row"><input id="url" type="url" aria-label="X post link" placeholder="https://x.com/username/status/…"><button id="paste" type="button" class="blue">Paste</button></div>
 <p class="note" id="n1" role="status"></p>
 </div>
