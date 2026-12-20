@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open the drop | @oAdam 新新</title>
+<meta name="claude:search" content="A link unlock page for @oAdam 新新. Visitors paste a link to one of the account’s X posts, follow the X profile, and open a Google offer page. Available in English, Spanish, French, Hindi and Chinese.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#f6f8fc;--line:#d9dfe9;--text:#2d303a;--mute:#50545f;--blue:#3b648f;--ok:#1d6644;--err:#9c2f28;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(#11131a12 1px,transparent 1.5px) 0 0/22px 22px;color:var(--text);font-family:Archivo,system-ui,sans-serif;font-weight:500;padding:32px 16px}
+main{max-width:940px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:center}
+.pill{display:inline-block;margin:0 6px 24px 0;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);text-decoration:none;font-weight:800}
+h1{font-size:clamp(2.8rem,9vw,4.8rem);line-height:.98;letter-spacing:-.03em;font-weight:900;margin:0 0 20px}
+h1 span{color:var(--blue)}
+p{color:var(--mute);line-height:1.5;margin:0 0 16px}
+ul{list-style:none;padding:0;margin:24px 0 0}
+li,.card{background:var(--card);border:1px solid var(--line)}
+li{padding:16px;border-radius:16px;margin-top:10px;font-weight:800}
+li::before{content:"○";margin-right:12px;color:var(--mute)}
+li.done::before{content:"✓";color:var(--ok)}
+.card{border-radius:28px;padding:28px}
+.bars{display:flex;gap:8px;margin-bottom:28px}
+.bars i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.bars i.on{background:var(--blue)}
+.step{min-height:230px}
+h2{font-size:1.8rem;margin:0 0 10px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;padding:14px;border:1px solid var(--line);border-radius:14px;background:#e8e4d9;color:var(--text)}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:99px;padding:14px 22px;background:var(--text);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.blue{background:var(--blue)}
+.badge{display:table;margin-bottom:20px;padding:9px 18px;border-radius:99px;background:var(--text);color:var(--bg);font-size:.85rem;font-weight:800}
+.badge::before{content:'●';color:#3cc47c;margin-right:8px}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-weight:800;margin-bottom:14px}
+.step{position:relative}
+.step::after{position:absolute;right:0;top:-6px;font-size:7rem;line-height:1;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--line);pointer-events:none}
+.step:nth-of-type(3)::after{content:'01'}.step:nth-of-type(4)::after{content:'02'}.step:nth-of-type(5)::after{content:'03'}
+.ico{width:84px;height:84px;padding:22px;margin-bottom:18px;border-radius:22px;background:var(--text);fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{align-self:center;color:var(--blue);letter-spacing:6px}
+#count{text-align:center;margin:18px 0 0}
+.step h2::before{display:block;width:max-content;margin-bottom:14px;padding:6px 12px;border-radius:99px;background:#1769d118;color:var(--blue);font-size:.85rem}
+.step:nth-of-type(3) h2::before{content:'Step 1 of 2'}
+.step:nth-of-type(4) h2::before{content:'Step 2 of 2'}
+.step:nth-of-type(5) h2::before{content:'Unlock'}
+li::after{float:right;color:var(--mute);font-size:.85rem}
+#l1::after{content:'Step 1'}#l2::after{content:'Step 2'}#l3::after{content:'Unlock'}
+button:disabled,.off{opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;margin-top:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{margin:10px 0;min-height:1.5em;font-size:.9rem}.ok{color:var(--ok)}.bad{color:var(--err)}
+.card{box-shadow:0 18px 50px #4a3f2814}
+button,.btn,.pill,li,input,select{transition:transform .25s,box-shadow .25s,background-color .35s}
+button:not(:disabled):hover,.btn:hover,.pill:hover,#watch li:hover{transform:translateY(-3px);box-shadow:0 8px 20px #4a3f2822}
+body::before,body::after{content:'';position:fixed;z-index:-1;width:320px;height:320px;border-radius:50%;filter:blur(70px);pointer-events:none}
+body::before{background:#7f9fbd55;top:-60px;left:-80px;animation:drift 14s ease-in-out infinite alternate}
+body::after{background:#c79b7a44;bottom:-80px;right:-60px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+main>div>*,#watch li{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+main>div>:nth-child(2){animation-delay:.1s}main>div>:nth-child(3){animation-delay:.2s}main>div>:nth-child(4){animation-delay:.3s}main>div>:nth-child(n+5){animation-delay:.4s}
+main>div>.step{animation-delay:0s}
+.ico{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:bye .5s 1.3s forwards}
+#intro svg{width:120px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-dasharray:140;animation:draw 1.2s ease-out both}
+@keyframes draw{from{stroke-dashoffset:140}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none}}
+.av{display:block;object-fit:cover;border-radius:50%}
+.ico.av{width:110px;height:110px;padding:0;border:3px solid var(--blue)}
+#intro .av{width:150px;height:150px;animation:pop .7s cubic-bezier(.2,.8,.2,1.3) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+#watch li a::before{content:attr(data-i);float:left;width:44px;height:44px;margin-right:14px;border-radius:14px;background:linear-gradient(135deg,hsl(var(--h) 55% 68%),hsl(calc(var(--h) + 35) 45% 48%));box-shadow:0 6px 14px hsl(var(--h) 40% 30% / .3);display:grid;place-items:center;font-size:1.3rem;font-weight:900}
+#watch li a{overflow:hidden}
+h1 span{background:linear-gradient(90deg,var(--blue),#8a5a8f,var(--blue));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200%}}
+.card,li{border-color:#ffffff80}
+.card{background:linear-gradient(160deg,#e5e0d4,#ddd7c9)}
+.blue{background:linear-gradient(135deg,#456f9c,#5a5487);box-shadow:0 8px 20px #3b648f45}
+#watch h2{margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+#watch li{border-radius:20px;box-shadow:0 8px 24px #4a3f2814}
+#watch li a::after{content:'›';position:absolute;right:18px;top:50%;translate:0 -50%;font-size:1.6rem;color:var(--mute)}
+#watch li a{position:relative;padding-right:40px}
+#watch li a::before{content:'';width:48px;height:48px;border-radius:16px;background:var(--ic) center/24px no-repeat,linear-gradient(135deg,hsl(var(--h) 40% 66%),hsl(calc(var(--h) + 30) 32% 50%));transition:transform .4s}
+#watch li a:hover::before{transform:rotate(-8deg) scale(1.08)}
+.float{position:fixed;bottom:-60px;aspect-ratio:1;border:2px solid var(--blue);border-radius:35%;opacity:.18;z-index:-1;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(260deg)}}
+html::before{content:'';position:fixed;inset:-30%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side at 30% 35%,#9db8d638,transparent),radial-gradient(closest-side at 70% 40%,#b7a3c930,transparent),radial-gradient(closest-side at 50% 70%,#a9c4ae30,transparent);animation:aurora 20s ease-in-out infinite alternate}
+@keyframes aurora{50%{transform:rotate(12deg) scale(1.12)}100%{transform:rotate(-10deg) translate(6%,-4%)}}
+html::after{content:'';position:fixed;left:0;right:0;bottom:0;height:150px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 10 300 70T600 70V150H0z' fill='%233b648f' fill-opacity='.12'/%3E%3Cpath d='M0 105Q150 60 300 105T600 105V150H0z' fill='%235a5487' fill-opacity='.14'/%3E%3C/svg%3E") repeat-x 0 0/600px 150px;animation:wave 14s linear infinite}
+@keyframes wave{to{background-position:600px 0}}
+.dim{opacity:.4}
+.card,li,#watch li{background:linear-gradient(180deg,#fffffff2 0%,#f5f8fd 55%,#e9eef7 100%);border:1px solid #fff;box-shadow:0 1px 0 #fff inset,0 -12px 24px #c9d5e844 inset,0 18px 40px #3b648f24}
+.card{position:relative;isolation:isolate;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0 0 58% 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#ffffffd0,#ffffff00)}
+.pill{background:linear-gradient(180deg,#fff,#eef2f8);border-color:#fff;box-shadow:0 1px 0 #fff inset,0 6px 16px #3b648f22}
+input{background:#fff;box-shadow:inset 0 2px 5px #3b648f1f}
+button:not(.blue){background:linear-gradient(180deg,#575d70,#2d303a);color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 6px 14px #2d303a44}
+.blue{background:linear-gradient(180deg,#78a3d6 0%,#3f6b9c 50%,#35608f 51%,#4572a4 100%);color:#fff;box-shadow:inset 0 1px 0 #ffffffaa,0 8px 20px #3b648f55;position:relative;overflow:hidden}
+.blue::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{55%,100%{left:140%}}
+.badge{background:linear-gradient(180deg,#575d70,#2d303a);color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 6px 14px #2d303a44}
+body{min-height:100dvh;display:flex;padding:56px 16px 16px}
+main{margin:auto;gap:24px;width:100%}
+#lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;margin:0!important;z-index:5}
+h1{font-size:clamp(2.2rem,8vh,3.8rem);margin-bottom:10px}
+.badge,.pill{margin-bottom:12px}
+ul{margin-top:12px}li{padding:12px 16px;margin-top:8px}
+.card{padding:20px}.bars{margin-bottom:14px}.top{margin-bottom:10px}
+.step{min-height:0}.ico,.ico.av{width:60px;height:60px;padding:15px;margin-bottom:10px}.ico.av{padding:0}
+.step::after{font-size:4.5rem}.step h2::before{margin-bottom:8px}.step h2{font-size:1.5rem}
+.nav{margin-top:8px}#count{margin-top:12px}
+@media (max-width:760px){main{gap:12px}ul,.hero-p{display:none}h1{font-size:2.2rem}.badge{margin-bottom:8px}}
+html::after{height:36vh;background:linear-gradient(105deg,transparent 42%,#ffffffb0 50%,transparent 58%) 0 0/200% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 200' preserveAspectRatio='none'%3E%3Cpath d='M0 90Q175 40 350 90T700 90V200H0z' fill='%23bfe3fb' fill-opacity='.55'/%3E%3Cpath d='M0 90Q175 40 350 90T700 90' fill='none' stroke='white' stroke-opacity='.9' stroke-width='3'/%3E%3C/svg%3E") 0 100%/700px 70% repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 200' preserveAspectRatio='none'%3E%3Cpath d='M0 110Q175 70 350 110T700 110V200H0z' fill='%234f93d0' fill-opacity='.3'/%3E%3C/svg%3E") 0 100%/700px 85% repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 200' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q175 20 350 70T700 70V200H0z' fill='%237fb2e0' fill-opacity='.32'/%3E%3C/svg%3E") 0 100%/700px 100% repeat-x,linear-gradient(180deg,transparent,#7fb2e050) 0 0/100% 100% no-repeat;animation:wave2 16s linear infinite}
+@keyframes wave2{to{background-position:100% 0,700px 100%,-700px 100%,1400px 100%,0 0}}
+.rip{position:fixed;bottom:9vh;width:12px;height:12px;border:2px solid #ffffffd0;border-radius:50%;z-index:-1;pointer-events:none;animation:rip 6s ease-out infinite}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(16,4);opacity:0}}
+#go{display:block;width:100%;margin-top:14px;padding:22px 16px;font-size:clamp(1.7rem,6vw,2.3rem);font-weight:900;letter-spacing:.02em;text-align:center;border-radius:22px}
+#go:not(.off){animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 1px 0 #ffffffaa,0 0 0 8px #3f6b9c26,0 14px 34px #3b648f77;transform:scale(1.02)}}
+[hidden],main[hidden]{display:none}
+#watch ul{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#watch li{margin:0;padding:0}#watch li::before{content:none}
+#watch li a{display:block;padding:20px;color:var(--text);text-decoration:none}
+#watch small{display:block;color:var(--mute);font-weight:500;margin-top:6px}
+#watch{max-width:940px;margin:auto}
+.zh .step:nth-of-type(3) h2::before{content:'第 1 步 / 共 2 步'}.zh .step:nth-of-type(4) h2::before{content:'第 2 步 / 共 2 步'}.zh .step:nth-of-type(5) h2::before{content:'解锁'}.zh #l1::after{content:'第1步'}.zh #l2::after{content:'第2步'}.zh #l3::after{content:'解锁'}
+</style>
+</head>
+<body>
+<select id="lang" aria-label="Language" style="display:block;margin:0 0 16px auto;font:inherit;padding:8px;border-radius:10px"><option value="">English</option><option value="0">Español</option><option value="1">Français</option><option value="2">हिन्दी</option><option value="3" selected>中文</option></select>
+<main>
+<div>
+<a class="pill" href="https://x.com/0xkillcoin" target="_blank" rel="noopener"><img alt="" width="28" height="28" style="border-radius:50%;vertical-align:middle;margin-right:8px" src="https://pbs.twimg.com/profile_images/2113759611501281280/8ONcbTIk.jpg">@oAdam 新新</a>
+<h1>Open the <span>drop.</span></h1>
+<p class="hero-p">Paste a post link, follow on X, and your link opens.</p>
+<ul><li id="l1">Paste a post link</li><li id="l2">Follow @oAdam 新新</li><li id="l3">Open the link</li></ul>
+</div>
+<div class="card">
+<div class="top"><span>How it works</span><span id="pos">1 / 3</span></div>
+<div class="bars"><i></i><i></i><i></i></div>
+<div class="step">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>
+<h2>Paste a post link</h2>
+<p>Copy the link of any post on X.</p>
+<div class="row"><input id="url" type="url" aria-label="X post link" placeholder="https://x.com/username/status/…"><button id="paste" type="button" class="blue">Paste</button></div>
+<p class="note" id="n1" role="status"></p>
+</div>
+<div class="step" hidden>
+<img class="ico av" alt="oAdam 新新 avatar" src="https://pbs.twimg.com/profile_images/2113759611501281280/8ONcbTIk.jpg">
+<h2>Follow @oAdam 新新</h2>
+<p>Tap the button, follow on X, then come back.</p>
+<a class="btn blue" id="follow" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">Follow on X</a>
+<p class="note" id="n2" role="status"></p>
+</div>
+<div class="step" hidden>
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8-1"/></svg>
+<h2>Open your link</h2>
+<p id="n3" role="status"></p>
+<a class="btn blue off" id="go" target="_blank" rel="noopener" aria-disabled="true">Open link</a>
+</div>
+<div class="nav"><button id="back" type="button">← Back</button><span class="dots" id="dots" aria-hidden="true"></span><button id="next" type="button">Next →</button></div>
+<p id="count"></p>
+</div>
+</main>
+<div id="watch" hidden>
+<h1>Movies and <span>anime.</span></h1>
+<p>Tap a title to open it. Availability varies by country.</p>
+<h2>Free movies</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener">Big Buck Bunny<small>Animated short comedy</small></a></li>
+<li><a href="https://www.youtube.com/watch?v=eRsGyueVLvQ" target="_blank" rel="noopener">Sintel<small>Animated fantasy short</small></a></li>
+<li><a href="https://www.youtube.com/watch?v=R6MlUcmOul8" target="_blank" rel="noopener">Tears of Steel<small>Sci-fi short</small></a></li>
+</ul>
+<h2>Anime</h2>
+<ul>
+<li><a href="https://www.hidive.com" target="_blank" rel="noopener">HIDIVE<small>Anime, subscription</small></a></li>
+<li><a href="https://www.retrocrush.tv" target="_blank" rel="noopener">RetroCrush<small>Classic anime</small></a></li>
+<li><a href="https://www.crunchyroll.com" target="_blank" rel="noopener">Crunchyroll<small>Large anime library, subscription</small></a></li>
+<li><a href="https://www.hulu.com" target="_blank" rel="noopener">Hulu<small>Anime and series, subscription</small></a></li>
+<li><a href="https://www.youtube.com/@GundamInfo" target="_blank" rel="noopener">GundamInfo<small>Official Gundam channel on YouTube</small></a></li>
+</ul>
+<h2>Movies and series</h2>
+<ul>
+<li><a href="https://www.netflix.com" target="_blank" rel="noopener">Netflix<small>Movies, series and anime, subscription</small></a></li>
+<li><a href="https://www.primevideo.com" target="_blank" rel="noopener">Prime Video<small>Movies and series, subscription or rent</small></a></li>
+<li><a href="https://tubitv.com" target="_blank" rel="noopener">Tubi<small>Free with ads</small></a></li>
+<li><a href="https://pluto.tv" target="_blank" rel="noopener">Pluto TV<small>Free with ads</small></a></li>
+<li><a href="https://www.plex.tv" target="_blank" rel="noopener">Plex<small>Free movies with ads</small></a></li>
+</ul>
+<h2>Cartoons</h2>
+<ul>
+<li><a href="https://www.youtube.com/@cartoonnetwork" target="_blank" rel="noopener">Cartoon Network<small>YouTube channel</small></a></li>
+<li><a href="https://www.youtube.com/@WBKids" target="_blank" rel="noopener">WB Kids<small>YouTube channel</small></a></li>
+<li><a href="https://www.youtube.com/@Nickelodeon" target="_blank" rel="noopener">Nickelodeon<small>YouTube channel</small></a></li>
+<li><a href="https://www.youtube.com/@CoComelon" target="_blank" rel="noopener">CoComelon<small>Songs for small children</small></a></li>
+<li><a href="https://www.youtubekids.com" target="_blank" rel="noopener">YouTube Kids<small>Videos for children</small></a></li>
+</ul>
+<h2>Legal torrents</h2>
+<ul>
+<li><a href="https://archive.org" target="_blank" rel="noopener">Internet Archive<small>Public domain films and more</small></a></li>
+<li><a href="https://www.publicdomaintorrents.info" target="_blank" rel="noopener">Public Domain Torrents<small>Old public domain movies</small></a></li>
+<li><a href="https://linuxtracker.org" target="_blank" rel="noopener">LinuxTracker<small>Linux downloads</small></a></li>
+<li><a href="https://academictorrents.com" target="_blank" rel="noopener">Academic Torrents<small>Research data and courses</small></a></li>
+<li><a href="https://webtorrent.io/free-torrents" target="_blank" rel="noopener">WebTorrent<small>Free test torrents</small></a></li>
+</ul>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const st={set(k,v){v=String(v);try{localStorage.setItem(k,v)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}try{let o;try{o=JSON.parse(name)||{}}catch(e){o={}}o[k]=v;name=JSON.stringify(o)}catch(e){}},
+get(k){try{const v=localStorage.getItem(k);if(v!=null)return v}catch(e){}try{const v=sessionStorage.getItem(k);if(v!=null)return v}catch(e){}try{const v=JSON.parse(name)[k];if(v!=null)return v}catch(e){}return null}};
+const re=/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\/(?:\w+\/){1,2}status\/\d+([\/?#]\S*)?$/i;
+let a=false,b=false;
+const D={
+'Free to use, no email needed':['Gratis, sin correo','Gratuit, sans e-mail','मुफ़्त, ईमेल नहीं चाहिए','免费使用，无需邮箱'],
+'Open the':['Abre el','Ouvrez le','खोलें','开启'],
+'drop.':['regalo.','cadeau.','तोहफ़ा','好礼。'],
+'Paste a post link, follow on X, and your link opens.':['Pega un enlace, sigue en X y se abre tu enlace.','Collez un lien, suivez sur X et votre lien s’ouvre.','पोस्ट लिंक पेस्ट करें, X पर फ़ॉलो करें और आपका लिंक खुलेगा।','粘贴帖子链接，在 X 上关注，链接即会打开。'],
+'Paste a post link':['Pega un enlace','Collez un lien','पोस्ट लिंक पेस्ट करें','粘贴帖子链接'],
+'Follow @oAdam 新新':['Sigue a @oAdam 新新','Suivez @oAdam 新新','@oAdam 新新 को फ़ॉलो करें','关注 @oAdam 新新'],
+'Open the link':['Abre el enlace','Ouvrez le lien','लिंक खोलें','打开链接'],
+'How it works':['Cómo funciona','Comment ça marche','यह कैसे काम करता है','玩法说明'],
+'Copy the link of any post on X.':['Copia el enlace de cualquier publicación en X.','Copiez le lien de n’importe quel post sur X.','X की किसी भी पोस्ट की लिंक कॉपी करें।','复制 X 上任意帖子的链接。'],
+'Paste':['Pegar','Coller','पेस्ट','粘贴'],
+'Tap the button, follow on X, then come back.':['Toca el botón, sigue en X y vuelve.','Touchez le bouton, suivez sur X, puis revenez.','बटन दबाएँ, फ़ॉलो करें और वापस आएँ।','点按钮去 X 关注，然后返回本页。'],
+'Follow on X':['Seguir en X','Suivre sur X','X पर फ़ॉलो करें','在 X 上关注'],
+'Open your link':['Abre tu enlace','Ouvrez votre lien','अपना लिंक खोलें','打开你的链接'],
+'Open link':['Abrir enlace','Ouvrir le lien','लिंक खोलें','打开链接'],
+'← Back':['← Atrás','← Retour','← पीछे','← 返回'],
+'Next →':['Siguiente →','Suivant →','आगे →','下一步 →'],
+'Tap a title to open it. Availability varies by country.':['Toca un título. Varía según el país.','Touchez un titre. Varie selon le pays.','खोलने के लिए नाम दबाएँ। उपलब्धता देश के अनुसार।','点片名即可打开，可用性因地区而异。'],
+'Free movies':['Películas gratis','Films gratuits','मुफ़्त फ़िल्में','免费电影'],
+'Movies and series':['Películas y series','Films et séries','फ़िल्में और सीरीज़','电影与剧集'],
+'Cartoons':['Dibujos animados','Dessins animés','कार्टून','卡通动画'],
+'Legal torrents':['Torrents legales','Torrents légaux','वैध टॉरेंट','合法种子'],
+'Post link accepted':['Enlace aceptado','Lien accepté','लिंक स्वीकार हुआ','链接已识别'],
+'Profile opened':['Perfil abierto','Profil ouvert','प्रोफ़ाइल खुली','主页已打开'],
+'Unlocked. Tap the button below.':['Desbloqueado. Toca el botón.','Débloqué. Touchez le bouton.','खुल गया। नीचे बटन दबाएँ।','已解锁，点下方按钮。'],
+'of 2 steps done':['de 2 pasos','étapes sur 2','/ 2 चरण पूरे','步已完成'],
+'Paste a link to an X post, like x.com/username/status/123':['Pega un enlace a una publicación en X.','Collez un lien vers un post X.','X पोस्ट का लिंक पेस्ट करें।','请粘贴 X 帖子链接，如 x.com/username/status/123'],
+'Paste an X post link first, like x.com/username/status/123':['Pega primero un enlace a una publicación en X.','Collez d’abord un lien vers un post X.','पहले X पोस्ट का लिंक पेस्ट करें।','请先粘贴 X 帖子链接，如 x.com/username/status/123'],
+'Follow @oAdam 新新 on X, then come back to this page.':['Sigue a @oAdam 新新 en X y vuelve.','Suivez @oAdam 新新 sur X puis revenez.','@oAdam 新新 को फ़ॉलो करें और वापस आएँ।','在 X 关注 @oAdam 新新 后返回本页。'],
+'You came back too fast. Do the step first, then return.':['Volviste demasiado rápido. Haz el paso primero.','Revenu trop vite. Faites l’étape d’abord.','बहुत जल्दी वापस आ गए। पहले कदम पूरा करें।','返回太快了，请先完成操作再回来。'],
+'Give it a few more seconds, then tap Next.':['Espera unos segundos y toca Siguiente.','Attendez quelques secondes puis touchez Suivant.','कुछ सेकंड रुकें फिर आगे दबाएँ।','再等几秒，然后点下一步。'],
+'Tap Follow on X first':['Toca Seguir en X primero','Touchez Suivre sur X d’abord','पहले X पर फ़ॉलो करें','请先在 X 上关注'],
+'First paste an X post link in step 1.':['Pega primero un enlace en el paso 1.','Collez d’abord un lien à l’étape 1.','पहले चरण 1 में लिंक पेस्ट करें।','请先在步骤 1 粘贴帖子链接。'],
+'Now tap Follow on X in step 2.':['Ahora toca Seguir en X en el paso 2.','Touchez Suivre sur X à l’étape 2.','अब चरण 2 में फ़ॉलो करें।','现在在步骤 2 关注 X。'],
+'Press and hold the box, or use Ctrl/⌘ + V to paste.':['Mantén pulsado el cuadro o usa Ctrl/⌘ + V.','Maintenez le champ ou utilisez Ctrl/⌘ + V.','बॉक्स दबाकर रखें या Ctrl/⌘ + V दबाएँ।','长按输入框，或用 Ctrl/⌘ + V 粘贴。'],
+'Movies and':['Películas y','Films et','फ़िल्में और','影视与'],
+'anime.':['anime.','anime.','एनीमे।','动漫。']
+};
+const T=s=>{const l=$('lang').value;if(!l)return s;const m=s.match(/^(\d) (of 2 steps done)$/);if(m)return m[1]+' '+D[m[2]][l];return D[s]?D[s][l]:s};
+const nodes=[],w=document.createTreeWalker(document.body,4);
+while(w.nextNode()){const n=w.currentNode,k=n.textContent.trim();if(D[k]&&!n.parentElement.closest('[role=status],script'))nodes.push([n,n.textContent,k])}
+$('lang').onchange=()=>{
+  nodes.forEach(([n,o,k])=>n.textContent=o.replace(k,T(k)));
+  document.body.classList.toggle('zh',$('lang').value==='3');
+  check();if(b)say($('n2'),'Profile opened','ok');
+};
+function say(el,text,cls){el.textContent=T(text);el.className='note '+(cls||'')}
+function update(){
+  const open=a&&b,go=$('go');
+  go.classList.toggle('off',!open);
+  go.setAttribute('aria-disabled',!open);
+  if(open)go.href='https://one.google.com/ai-student?g1_landing_page=75';else go.removeAttribute('href');
+  $('l1').classList.toggle('done',a);$('l2').classList.toggle('done',b);$('l3').classList.toggle('done',open);
+  gate();$('count').textContent=T((a+b)+' of 2 steps done');
+  say($('n3'),open?'Unlocked. Tap the button below.':(a+b)+' of 2 steps done',open?'ok':'');
+}
+function check(){
+  const v=$('url').value.trim();
+  a=re.test(v);
+  say($('n1'),!v?'':a?'Post link accepted':'Paste a link to an X post, like x.com/username/status/123',a?'ok':'bad');
+  update();
+}
+$('url').addEventListener('input',check);
+$('paste').onclick=async()=>{
+  try{$('url').value=await navigator.clipboard.readText();check()}
+  catch(e){$('url').focus();say($('n1'),'Press and hold the box, or use Ctrl/⌘ + V to paste.')}
+};
+let ft=0,away=false;
+const mark=()=>{b=true;say($('n2'),'Profile opened','ok');save();update()};
+$('follow').onclick=()=>{ft=Date.now();away=false;try{st.set('fp',ft)}catch(e){}say($('n2'),'Follow @oAdam 新新 on X, then come back to this page.')};
+const ret=()=>{
+  const t=ft;if(!t)return;
+  if(document.hidden){away=true;return}
+  if(!away)return;
+  if(Date.now()-t>=6000){mark()}
+  else{say($('n2'),'You came back too fast. Do the step first, then return.','bad');away=false;return}
+  ft=0;
+};
+['visibilitychange','focus','pageshow'].forEach(n=>addEventListener(n,ret));
+addEventListener('blur',()=>{if(ft||tt)away=true});
+let i=0;
+function show(){
+  document.querySelectorAll('.step').forEach((e,n)=>e.hidden=n!==i);
+  document.querySelectorAll('.bars i').forEach((e,n)=>e.classList.toggle('on',n<=i));
+  $('pos').textContent=(i+1)+' / 3';$('dots').textContent=['●○○','○●○','○○●'][i];
+  $('back').disabled=i===0;gate();st.set('step',i);
+}
+$('back').onclick=()=>{i--;show()};
+$('next').onclick=()=>{
+  if(i===0&&!a){say($('n1'),'Paste an X post link first, like x.com/username/status/123','bad');return}
+  if(i===1&&!b){if(ft&&Date.now()-ft>=8000){b=true;say($('n2'),'Profile opened','ok');save();update()}else{say($('n2'),ft?'Give it a few more seconds, then tap Next.':'Tap Follow on X first','bad');return}}
+  if(i===2){$('go').click();return}
+  i++;show()
+};
+function gate(){$('next').classList.toggle('dim',i===0?!a:i===1?!b:!(a&&b))}
+function view(w){
+  $('watch').hidden=!w;document.querySelector('main').hidden=w;
+  scrollTo(0,0);
+}
+$('go').onclick=e=>{
+  if(a&&b)return;
+  e.preventDefault();
+  say($('n3'),!a?'First paste an X post link in step 1.':'Now tap Follow on X in step 2.','bad');
+};
+const save=()=>{try{st.set('unlock',JSON.stringify([$('url').value,b]))}catch(e){}};
+$('url').addEventListener('input',save);
+$('follow').addEventListener('click',save);
+$('paste').addEventListener('click',()=>setTimeout(save,500));
+try{const s=JSON.parse(st.get('unlock'));if(s){$('url').value=s[0];b=!!s[1];check()}const fp=+st.get('fp');if(fp&&Date.now()-fp>=6000){b=true;update()}}catch(e){}
+const P=['<path d="M8 5l11 7-11 7z"/>','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>','<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 12h16"/>','<circle cx="12" cy="12" r="9"/><path d="M8 14q4 4 8 0M9 9v1M15 9v1"/>','<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'];
+document.querySelectorAll('#watch ul').forEach((u,n)=>u.querySelectorAll('a').forEach(x=>{x.style.setProperty('--h',[350,265,25,160,210][n]);x.style.setProperty('--ic','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>')+'")')}));
+for(let k=0;k<9;k++){const f=document.createElement('i');f.className='float';f.style.cssText=`left:${k*11+3}%;width:${14+k*7%30}px;animation-duration:${16+k*5%14}s;animation-delay:-${k*4}s`;document.body.append(f)}
+i=Math.min(+st.get('step')||0,a?(b?2:1):0);
+for(let k=0;k<4;k++){const r=document.createElement('i');r.className='rip';r.style.cssText=`left:${12+k*24}%;animation-delay:-${k*1.5}s`;document.body.append(r)}
+show();update();
+$('lang').onchange();
+</script>
+</body>
+</html>
